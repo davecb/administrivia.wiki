@@ -43,11 +43,18 @@ server 213.5.39.34, stratum 2, offset 0.001006, delay 0.15169
 ```
 
 # Expected failure behavior: ntpdate
+
 sudo /sbin/ntpdate -v 0.centos.pool.ntp.org 
+Success, proving the _null_ hypothesis. Packet captures in ntpdate.pcapng and ntpdate.txt and command-line as follows:
 
-
-
+```
+$ sudo /sbin/ntpdate -v 0.centos.pool.ntp.org
+11 Mar 16:52:01 ntpdate[10042]: ntpdate 4.2.8p10@1.3728-o Fri Aug  4 04:54:25 UTC 2017 (1)
+11 Mar 16:52:08 ntpdate[10042]: adjust time server 144.217.75.74 offset -0.003162 sec
+```
 
 
 # Conclusion
 ntpdate isn't just buggy in the non-firewall case
+
+Next experiment? Do the same on a net where we suspect port 123 may be blocked.
