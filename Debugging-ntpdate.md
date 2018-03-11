@@ -1,13 +1,13 @@
 At IX, nptdate used to fail erratically, but now fails reliably (:-))
 
-The man page says it's obsolete, and also that one sometimes needs to use an unpriveleged port instead of UDP 123 because of firewalls.  Ntpd has been observed to use 123 as both the source and destination port, so blocking incoming packets from port 123 _can_ block synchronization. 
+The man page says it's obsolete, and also that one sometimes needs to use an unprivileged port instead of UDP 123 because of firewalls.  Ntpd has been observed to use 123 as both the source and destination port, so blocking incoming packets from port 123 _can_ block synchronization. 
 
-Note this is different from the classic behavior of only using a priveled port as an outgoing destination and providing an unpriveleged port for the incoming response to be sent to.
+Note this is different from the classic behavior of only using a privileged port as an outgoing destination and providing an unprivileged port for the incoming response to be sent to.
 
 # Hypothesis
 ntpdate is buggy
 
-If this is true, it should fail when there is no firewall on port 123, but succeed when using an unpriveled port. On a network where port 123 is allowed, we will therefor run ntpdate with and witout -u, and compare the results to those observed from ntpdate --quit, the recommended replacement for ntpdate.
+If this is true, it should fail when there is no firewall on port 123, but succeed when using an unprivileged port. On a network where port 123 is allowed, we will therefor run ntpdate with and witout -u, and compare the results to those observed from ntpdate --quit, the recommended replacement for ntpdate.
 
 # Expected sucess behavior: ntpd --quit
 Command sudo ntpd  --debug-level --quit 0.centos.pool.ntp.org 
