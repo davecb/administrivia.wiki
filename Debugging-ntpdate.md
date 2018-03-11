@@ -7,9 +7,9 @@ Note this is different from the classic behavior of only using a privileged port
 # Hypothesis
 ntpdate is buggy
 
-If this is true, it should fail when there is no firewall on port 123, but succeed when using an unprivileged port. On a network where port 123 is allowed, we will therefor run ntpdate with and witout -u, and compare the results to those observed from ntpdate --quit, the recommended replacement for ntpdate.
+If this is true, it should fail when there is no firewall on port 123, but succeed when using an unprivileged port. On a network where port 123 is allowed, we will therefor run ntpdate with and without -u, and compare the results to those observed from ntpdate --quit, the recommended replacement for ntpdate.
 
-# Expected sucess behavior: ntpd --quit
+# Expected success behavior: ntpd --quit
 Command sudo ntpd  --debug-level --quit 0.centos.pool.ntp.org 
 
 Success, ntpd --quit worked, packets captured as ntpd.pcapng and ntpd.txt and the followig command-line output:
@@ -28,7 +28,7 @@ clock_update: at 10 sample 10 associd 51400
 ntpd: time slew -0.002149s
 ```
 
-# Expected sucess behavior: ntpdate -q
+# Expected success behavior: ntpdate -q
 
 sudo /sbin/ntpdate -v -q 0.centos.pool.ntp.org 
 Success, with packet captures ntpdate-q.pcapng and ntpdate-q.txt and this command-line output:
